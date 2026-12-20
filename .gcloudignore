@@ -1,0 +1,10 @@
+# What is uploaded to Google when building the online chatbot.
+# First ignore everything, then allow only what the Dockerfile needs.
+# This keeps .env, data/ and portfolio/ on your computer.
+/*
+!/Dockerfile
+!/requirements.txt
+!/config/
+!/marketlens/
+!/deploy/
+__pycache__/

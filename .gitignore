@@ -1,0 +1,17 @@
+# personal settings
+.env
+
+# downloaded data (large, can be downloaded again)
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Firebase's local cache
+.firebase/
+*.zip
+portfolio/assets/Haniyeh_Raji_CV.pdf

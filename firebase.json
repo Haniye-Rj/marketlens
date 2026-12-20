@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "public": "portfolio",
+    "ignore": ["README.md", "**/.*"],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "run": { "serviceId": "marketlens-api", "region": "europe-west1" }
+      }
+    ]
+  }
+}

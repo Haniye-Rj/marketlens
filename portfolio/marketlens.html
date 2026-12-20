@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketLens · Haniyeh Raji</title>
+  <meta name="description" content="MarketLens: ask questions about companies’ 10-K filings, with sources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <a class="brand" href="index.html">Haniyeh Raji</a>
+  <nav class="nav" aria-label="Main">
+    <a href="projects.html">Work</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap" style="padding-top: 72px; padding-bottom: 160px">
+  <section class="row" style="padding-bottom: 0">
+    <p class="row-label">Work</p>
+    <div class="row-body">
+      <h1 class="page-title">MarketLens</h1>
+      <p class="statement">Annual reports are long. I wanted to just ask them things.</p>
+
+      <div class="chat" style="margin: 56px 0">
+        <p class="chat-label">Try it</p>
+        <div class="chat-log" id="chat-log" aria-live="polite">
+          <p class="chat-a">Ask about Apple, Microsoft, Alphabet, Amazon, Meta, NVIDIA or Tesla, from 2018 to 2025. For example: What supply chain risks did NVIDIA mention in 2024?</p>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label for="ask" class="visually-hidden">Ask a question</label>
+          <input id="ask" name="question" placeholder="Ask about a company" autocomplete="off" maxlength="300" required>
+          <button type="submit">Ask →</button>
+        </form>
+        <p class="chat-note">Answers are written by AI and can be wrong. Each question is answered on its own. Not investment advice.</p>
+      </div>
+
+      <p class="body-text">MarketLens pulls 10-K filings from SEC EDGAR, keeps the numbers and the text in BigQuery, and splits the text into short passages stored as vectors. When you ask a question, it finds the closest passages and an LLM answers from them, with the source attached. Python, BigQuery, FastAPI, sentence-transformers, JavaScript.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p class="copyright">© <span data-year>2026</span> Haniyeh Raji</p>
+</footer>
+
+</body>
+</html>

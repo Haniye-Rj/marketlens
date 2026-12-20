@@ -1,0 +1,205 @@
+/* Haniyeh Raji — portfolio styles */
+
+:root {
+  --bg: #F7F5F1;
+  --ink: #161412;
+  --text-soft: #4A453F;
+  --muted: #6E675F;
+  --line: #DDD7CE;
+  --earth: #7A4A2A;
+  --sky: #6FA7CF;
+  --max: 1200px;
+  --pad: 48px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: #B9B2A8;
+  text-underline-offset: 4px;
+}
+a:hover { color: var(--earth); text-decoration-color: var(--earth); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+
+p { margin: 0; }
+h1, h2 { margin: 0; font-weight: 400; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+/* ---------- header ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 12px 0; text-decoration: none; }
+.brand::before {
+  content: "";
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--earth);
+}
+.nav { display: flex; flex-wrap: wrap; gap: 36px; }
+.nav a { padding: 12px 0; text-decoration: none; }
+.nav a[aria-current="page"] { text-decoration: underline; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 48px;
+  align-items: flex-end;
+  padding: 72px 0 160px;
+}
+.hero-text { flex: 1 1 340px; min-width: 0; padding-bottom: 8px; }
+.hero-text h1, .page-title {
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+}
+.hero-text .lead { max-width: 380px; font-size: 17px; color: var(--text-soft); margin-bottom: 32px; }
+.status { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.status::before { content: ""; width: 22px; height: 1px; background: var(--sky); }
+
+.hero-photo { flex: 1.3 1 460px; min-width: 0; margin: 0; }
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.hero-photo figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+/* ---------- labelled sections ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  padding-bottom: 160px;
+}
+.row-label { flex: 0 0 160px; font-size: 13px; color: var(--muted); }
+.row-body { flex: 1 1 520px; min-width: 0; max-width: 780px; }
+
+.statement {
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-bottom: 32px;
+}
+.body-text { font-size: 17px; color: var(--text-soft); max-width: 620px; }
+.body-text + .body-text { margin-top: 16px; }
+
+/* ---------- CV ---------- */
+.cv { display: flex; flex-direction: column; gap: 48px; }
+.cv-item { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.cv-item > .cv-key { flex: 0 0 140px; color: var(--muted); }
+.cv-item > .cv-value { flex: 1 1 320px; font-size: 17px; }
+.cv-value p + p { margin-top: 8px; }
+.when { color: var(--muted); }
+
+/* ---------- project list ---------- */
+.list { border-bottom: 1px solid var(--line); }
+.list-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.list-title { flex: 1 1 260px; font-size: 26px; font-weight: 300; letter-spacing: -0.01em; }
+.list-desc { flex: 2 1 260px; color: var(--text-soft); }
+.list-meta { flex: 0 0 auto; color: var(--muted); }
+
+/* ---------- MarketLens chat ---------- */
+.chat {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.chat-label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.chat-label::before { content: ""; width: 22px; height: 1px; background: var(--sky); }
+.chat-log { display: flex; flex-direction: column; gap: 20px; }
+.chat-q { font-size: 17px; }
+.chat-a { color: var(--text-soft); padding-left: 20px; border-left: 1px solid var(--line); white-space: pre-line; }
+.chat-sources, .chat-note { font-size: 13px; color: var(--muted); }
+.chat-sources { padding-left: 21px; margin-top: -8px; }
+.chat-loading { animation: chat-pulse 1.6s ease-in-out infinite; }
+@keyframes chat-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .chat-loading { animation: none; } }
+.chat-form {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+  margin-top: 16px;
+}
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+}
+.chat-form button {
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chat-form button:disabled { color: var(--muted); cursor: wait; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- footer ---------- */
+.site-footer { padding-bottom: 48px; }
+.email { font-size: 30px; font-weight: 300; letter-spacing: -0.01em; }
+.socials { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 20px; }
+.socials a { padding: 12px 0; }
+.copyright { font-size: 13px; color: var(--muted); }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  :root { --pad: 24px; }
+  .hero { padding: 32px 0 96px; }
+  .row { padding-bottom: 96px; }
+  .statement, .email { font-size: 24px; }
+  .nav { gap: 24px; }
+}
